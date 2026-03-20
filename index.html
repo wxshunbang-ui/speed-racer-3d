@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>极速飞车 - Racing Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas"></canvas>
+  </div>
+
+  <!-- Title Screen -->
+  <div id="title-screen" class="screen active">
+    <div class="title-bg"></div>
+    <div class="title-content">
+      <h1 class="game-title">极速飞车</h1>
+      <p class="subtitle">SPEED RACER</p>
+      <button id="start-btn" class="menu-btn pulse">开始游戏</button>
+      <button id="howto-btn" class="menu-btn">操作说明</button>
+    </div>
+  </div>
+
+  <!-- How To Play -->
+  <div id="howto-screen" class="screen">
+    <div class="screen-bg"></div>
+    <div class="howto-content">
+      <h2>操作说明</h2>
+      <div class="howto-grid">
+        <div class="howto-item"><span class="key">← →</span><span>转向</span></div>
+        <div class="howto-item"><span class="key">加速</span><span>油门加速</span></div>
+        <div class="howto-item"><span class="key">刹车</span><span>减速刹车</span></div>
+        <div class="howto-item"><span class="key">漂移</span><span>按住漂移+转向</span></div>
+        <div class="howto-item"><span class="key">氮气</span><span>使用氮气加速</span></div>
+        <div class="howto-item"><span class="key">键盘</span><span>WASD/方向键+空格漂移+N氮气</span></div>
+      </div>
+      <button id="howto-back" class="menu-btn">返回</button>
+    </div>
+  </div>
+
+  <!-- Level Select -->
+  <div id="level-screen" class="screen">
+    <div class="screen-bg"></div>
+    <div class="level-content">
+      <h2>选择关卡</h2>
+      <div class="world-tabs" id="world-tabs"></div>
+      <div id="level-grid" class="level-grid"></div>
+      <button id="level-back" class="menu-btn">返回</button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div id="loading-screen" class="screen">
+    <div class="screen-bg"></div>
+    <div class="loading-content">
+      <h2 id="loading-title">加载中...</h2>
+      <div class="loading-bar"><div id="loading-fill" class="loading-fill"></div></div>
+      <p id="loading-tip" class="loading-tip"></p>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="hud-top">
+      <div id="position-display" class="hud-item">
+        <span class="hud-value" id="pos-num">1</span>
+        <span class="hud-label" id="pos-suffix">st</span>
+      </div>
+      <div id="timer-display" class="hud-item">
+        <span class="hud-value" id="timer-text">00:00.00</span>
+      </div>
+      <div id="lap-display" class="hud-item">
+        <span class="hud-value" id="lap-text">1/3</span>
+        <span class="hud-label">圈</span>
+      </div>
+    </div>
+    <div id="speed-display">
+      <span id="speed-num">0</span>
+      <span class="speed-unit">km/h</span>
+    </div>
+    <div id="nitro-container">
+      <div id="nitro-bar">
+        <div id="nitro-fill"></div>
+      </div>
+      <span class="nitro-label">N2O</span>
+    </div>
+    <canvas id="minimap" width="120" height="120"></canvas>
+    <button id="pause-btn" class="icon-btn">⏸</button>
+  </div>
+
+  <!-- Touch Controls -->
+  <div id="controls" class="hidden">
+    <div id="left-controls">
+      <button id="btn-left" class="ctrl-btn arrow-btn">◀</button>
+      <button id="btn-right" class="ctrl-btn arrow-btn">▶</button>
+    </div>
+    <div id="right-controls">
+      <button id="btn-drift" class="ctrl-btn drift-btn">漂移</button>
+      <button id="btn-nitro" class="ctrl-btn nitro-btn">氮气</button>
+      <button id="btn-gas" class="ctrl-btn gas-btn">加速</button>
+      <button id="btn-brake" class="ctrl-btn brake-btn">刹车</button>
+    </div>
+  </div>
+
+  <!-- Countdown -->
+  <div id="countdown" class="hidden">
+    <span id="count-text">3</span>
+  </div>
+
+  <!-- Results -->
+  <div id="results-screen" class="screen">
+    <div class="screen-bg"></div>
+    <div class="results-content">
+      <h2 id="result-title">比赛结束</h2>
+      <div id="result-position" class="result-big"></div>
+      <div class="result-details">
+        <div class="result-row"><span>用时</span><span id="result-time">00:00.00</span></div>
+        <div class="result-row"><span>最快单圈</span><span id="result-best-lap">00:00.00</span></div>
+        <div class="result-row"><span>最高速度</span><span id="result-max-speed">0 km/h</span></div>
+        <div class="result-row"><span>漂移次数</span><span id="result-drifts">0</span></div>
+      </div>
+      <div class="result-stars" id="result-stars"></div>
+      <div class="result-buttons">
+        <button id="next-level-btn" class="menu-btn">下一关</button>
+        <button id="retry-btn" class="menu-btn">重试</button>
+        <button id="back-menu-btn" class="menu-btn">返回菜单</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Menu -->
+  <div id="pause-screen" class="screen">
+    <div class="screen-bg"></div>
+    <div class="pause-content">
+      <h2>暂停</h2>
+      <button id="resume-btn" class="menu-btn">继续比赛</button>
+      <button id="restart-btn" class="menu-btn">重新开始</button>
+      <button id="quit-btn" class="menu-btn">退出比赛</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
