@@ -5,23 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <title>极速飞车 - Racing Game</title>
+  <title>极速飞车 - Speed Racer</title>
   <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
-  <div id="game-container">
-    <canvas id="gameCanvas"></canvas>
-  </div>
+  <div id="game-container"><canvas id="gameCanvas"></canvas></div>
 
   <!-- Title Screen -->
   <div id="title-screen" class="screen active">
-    <div class="title-bg"></div>
-    <div class="title-content">
-      <h1 class="game-title">极速飞车</h1>
-      <p class="subtitle">SPEED RACER</p>
-      <button id="start-btn" class="menu-btn pulse">开始游戏</button>
-      <button id="howto-btn" class="menu-btn">操作说明</button>
+    <div class="title-bg">
+      <div class="neon-line nl1"></div>
+      <div class="neon-line nl2"></div>
+      <div class="neon-line nl3"></div>
     </div>
+    <div class="title-content">
+      <div class="title-glow"></div>
+      <h1 class="game-title">
+        <span class="t-char" style="--i:0">极</span>
+        <span class="t-char" style="--i:1">速</span>
+        <span class="t-char" style="--i:2">飞</span>
+        <span class="t-char" style="--i:3">车</span>
+      </h1>
+      <p class="subtitle">SPEED RACER</p>
+      <div class="title-decoration">
+        <div class="td-line"></div>
+        <div class="td-diamond"></div>
+        <div class="td-line"></div>
+      </div>
+      <button id="start-btn" class="menu-btn glow-btn pulse">
+        <span class="btn-bg"></span>
+        <span class="btn-text">开 始 游 戏</span>
+      </button>
+      <button id="howto-btn" class="menu-btn glow-btn">
+        <span class="btn-bg"></span>
+        <span class="btn-text">操 作 说 明</span>
+      </button>
+    </div>
+    <div class="title-footer">POWERED BY THREE.JS</div>
   </div>
 
   <!-- How To Play -->
@@ -30,14 +58,14 @@
     <div class="howto-content">
       <h2>操作说明</h2>
       <div class="howto-grid">
-        <div class="howto-item"><span class="key">← →</span><span>转向</span></div>
+        <div class="howto-item"><span class="key">◀ ▶</span><span>转向</span></div>
         <div class="howto-item"><span class="key">加速</span><span>油门加速</span></div>
         <div class="howto-item"><span class="key">刹车</span><span>减速刹车</span></div>
-        <div class="howto-item"><span class="key">漂移</span><span>按住漂移+转向</span></div>
-        <div class="howto-item"><span class="key">氮气</span><span>使用氮气加速</span></div>
-        <div class="howto-item"><span class="key">键盘</span><span>WASD/方向键+空格漂移+N氮气</span></div>
+        <div class="howto-item"><span class="key">漂移</span><span>按住+转向漂移</span></div>
+        <div class="howto-item"><span class="key">氮气</span><span>氮气加速</span></div>
+        <div class="howto-item"><span class="key">键盘</span><span>WASD+空格+N</span></div>
       </div>
-      <button id="howto-back" class="menu-btn">返回</button>
+      <button id="howto-back" class="menu-btn glow-btn"><span class="btn-bg"></span><span class="btn-text">返回</span></button>
     </div>
   </div>
 
@@ -48,7 +76,7 @@
       <h2>选择关卡</h2>
       <div class="world-tabs" id="world-tabs"></div>
       <div id="level-grid" class="level-grid"></div>
-      <button id="level-back" class="menu-btn">返回</button>
+      <button id="level-back" class="menu-btn glow-btn"><span class="btn-bg"></span><span class="btn-text">返回</span></button>
     </div>
   </div>
 
@@ -65,14 +93,14 @@
   <!-- HUD -->
   <div id="hud" class="hidden">
     <div id="hud-top">
-      <div id="position-display" class="hud-item">
+      <div class="hud-item hud-pos">
         <span class="hud-value" id="pos-num">1</span>
         <span class="hud-label" id="pos-suffix">st</span>
       </div>
-      <div id="timer-display" class="hud-item">
+      <div class="hud-item hud-timer">
         <span class="hud-value" id="timer-text">00:00.00</span>
       </div>
-      <div id="lap-display" class="hud-item">
+      <div class="hud-item hud-lap">
         <span class="hud-value" id="lap-text">1/3</span>
         <span class="hud-label">圈</span>
       </div>
@@ -82,9 +110,7 @@
       <span class="speed-unit">km/h</span>
     </div>
     <div id="nitro-container">
-      <div id="nitro-bar">
-        <div id="nitro-fill"></div>
-      </div>
+      <div id="nitro-bar"><div id="nitro-fill"></div></div>
       <span class="nitro-label">N2O</span>
     </div>
     <canvas id="minimap" width="120" height="120"></canvas>
@@ -124,27 +150,24 @@
       </div>
       <div class="result-stars" id="result-stars"></div>
       <div class="result-buttons">
-        <button id="next-level-btn" class="menu-btn">下一关</button>
-        <button id="retry-btn" class="menu-btn">重试</button>
-        <button id="back-menu-btn" class="menu-btn">返回菜单</button>
+        <button id="next-level-btn" class="menu-btn glow-btn"><span class="btn-bg"></span><span class="btn-text">下一关</span></button>
+        <button id="retry-btn" class="menu-btn glow-btn"><span class="btn-bg"></span><span class="btn-text">重试</span></button>
+        <button id="back-menu-btn" class="menu-btn glow-btn"><span class="btn-bg"></span><span class="btn-text">返回菜单</span></button>
       </div>
     </div>
   </div>
 
-  <!-- Pause Menu -->
+  <!-- Pause -->
   <div id="pause-screen" class="screen">
     <div class="screen-bg"></div>
     <div class="pause-content">
       <h2>暂停</h2>
-      <button id="resume-btn" class="menu-btn">继续比赛</button>
-      <button id="restart-btn" class="menu-btn">重新开始</button>
-      <button id="quit-btn" class="menu-btn">退出比赛</button>
+      <button id="resume-btn" class="menu-btn glow-btn"><span class="btn-bg"></span><span class="btn-text">继续比赛</span></button>
+      <button id="restart-btn" class="menu-btn glow-btn"><span class="btn-bg"></span><span class="btn-text">重新开始</span></button>
+      <button id="quit-btn" class="menu-btn glow-btn"><span class="btn-bg"></span><span class="btn-text">退出比赛</span></button>
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-  <script src="js/levels.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/game.js"></script>
+  <script type="module" src="js/game.js"></script>
 </body>
 </html>
